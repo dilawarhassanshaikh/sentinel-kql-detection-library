@@ -84,7 +84,7 @@ Monitor application and service principal activities:
 
 **Data Connectors to Enable:**
 1. Azure Active Directory (Entra ID)
-2. Azure AD Identity Protection
+2. Microsoft Entra ID Protection
 3. Office 365 (optional - for enhanced context)
 
 ### Verification
@@ -100,9 +100,9 @@ SigninLogs
 
 ### Running Queries in Microsoft Sentinel
 
-1. Navigate to Azure Portal → Microsoft Sentinel
-2. Select your workspace
-3. Go to **Logs** in the left menu
+1. Verify that your [Sentinel workspace is connected to the Defender portal](https://learn.microsoft.com/en-us/azure/sentinel/microsoft-sentinel-onboard).
+2. In the Microsoft Defender portal, open **Hunting → Advanced hunting**.
+3. Confirm that the query’s tables are available for your workspace.
 4. Copy a query from the `kql-queries/` folder
 5. Paste into the query window
 6. Adjust time ranges as needed
@@ -110,7 +110,7 @@ SigninLogs
 
 ### Creating Analytics Rules
 
-Transform hunting queries into automated detections:
+Before creating a [scheduled analytics rule](https://learn.microsoft.com/en-us/azure/sentinel/create-analytics-rules), verify that the query runs against workspace data and returns the expected events.
 
 1. Go to **Analytics** in Sentinel
 2. Click **+ Create** → **Scheduled query rule**
@@ -240,9 +240,9 @@ Recommended permissions:
 ## 📚 Additional Resources
 
 ### Microsoft Documentation
-- [Microsoft Sentinel Documentation](https://docs.microsoft.com/azure/sentinel/)
-- [KQL Quick Reference](https://docs.microsoft.com/azure/data-explorer/kql-quick-reference)
-- [Entra ID Audit Log Reference](https://docs.microsoft.com/azure/active-directory/reports-monitoring/reference-audit-activities)
+- [Microsoft Sentinel Documentation](https://learn.microsoft.com/en-us/azure/sentinel/)
+- [KQL Quick Reference](https://learn.microsoft.com/en-us/kusto/query/kql-quick-reference?view=azure-data-explorer)
+- [Entra ID Audit Log Reference](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities)
 
 ### Security Frameworks
 - [MITRE ATT&CK Cloud Matrix](https://attack.mitre.org/matrices/enterprise/cloud/)
